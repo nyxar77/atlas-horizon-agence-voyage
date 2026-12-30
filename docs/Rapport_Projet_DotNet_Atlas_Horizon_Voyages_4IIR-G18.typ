@@ -120,9 +120,9 @@
         #v(0.45em)
         #text(size: 10.5pt, weight: "medium")[Mme. AIT BENNACER Fatima-Ezzahra]
         #v(1em)
-        #text(size: 9.5pt, weight: "bold", fill: emsi-dark, tracking: 0.5pt)[ÉTABLISSEMENT]
+        #text(size: 9.5pt, weight: "bold", fill: emsi-dark, tracking: 0.5pt)[FILIÈRE & GROUPE]
         #v(0.3em)
-        #text(size: 9.8pt, fill: muted)[EMSI — Site Casablanca]
+        #text(size: 9.8pt, fill: muted)[4IIR — Groupe G18]
       ],
     )
   ]
@@ -188,15 +188,22 @@
   v(0.1em)
 }
 
+#set raw(theme: "code_theme.tmTheme")
+
 #show raw.where(block: true): it => block(
   width: 100%,
   fill: rgb("#f7f9fa"),
-  stroke: (left: 2.5pt + emsi-teal, rest: 0.5pt + rgb("#d8e1e8")),
-  inset: 7.5pt,
+  stroke: (left: 3pt + emsi-teal, rest: 0.5pt + rgb("#d8e1e8")),
+  inset: 8pt,
   radius: 4pt,
   breakable: false,
-  text(size: 7.6pt, it),
+  text(size: 7.7pt, it),
 )
+
+#show outline.entry.where(level: 1): it => {
+  v(0.25em, weak: true)
+  strong(text(fill: emsi-dark, it))
+}
 
 #let note-box(title, body) = {
   block(
@@ -407,7 +414,7 @@ Le fichier `appsettings.json` définit une base SQLite locale sans configuration
 
 Dans `Program.cs`, les services sont enregistrés dans le conteneur d'injection de dépendances : le contexte `ApplicationDbContext` configuré sur SQLite, ASP.NET Core Identity avec gestion des rôles et politique de mots de passe, le cookie d'authentification redirigeant vers `/Account/Login` et `/Account/AccessDenied`, ainsi que nos deux services métier (`IReservationService` et `IPdfService`). La licence communautaire de QuestPDF est initialisée avant la construction de l'application :
 
-```csharp
+```cs
 // Program.cs (extrait)
 QuestPDF.Settings.License = LicenseType.Community;
 
@@ -442,7 +449,7 @@ Au démarrage, `DbSeeder.SeedAsync` est totalement *idempotent* : il applique au
 
 `ApplicationDbContext` hérite d'`IdentityDbContext<ApplicationUser>`, ce qui regroupe les tables d'authentification (`AspNetUsers`, `AspNetRoles`, etc.) et les tables métier dans la même base relationnelle. Dans `OnModelCreating`, les contraintes d'intégrité référentielle et les index uniques sont déclarés explicitement :
 
-```csharp
+```cs
 // Data/ApplicationDbContext.cs (extrait)
 builder.Entity<Client>().HasIndex(c => c.Email).IsUnique();
 builder.Entity<Reservation>().HasIndex(r => r.Reference).IsUnique();
@@ -468,7 +475,7 @@ builder.Entity<Paiement>()
 
 En plus des attributs `DataAnnotations` (`[Required]`, `[Range]`, `[EmailAddress]`, `[Phone]`, `[StringLength]`), l'entité `OffreVoyage` implémente `IValidatableObject` pour contrôler des règles portant sur plusieurs propriétés simultanément :
 
-```csharp
+```cs
 // Models/OffreVoyage.cs (extrait)
 public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
 {
@@ -486,7 +493,7 @@ public IEnumerable<ValidationResult> Validate(ValidationContext validationContex
 
 Sur `Reservation`, les indicateurs financiers ne sont pas dupliqués en base pour éviter toute désynchronisation : ils sont calculés dynamiquement en `[NotMapped]` à partir des paiements au statut `Valide` :
 
-```csharp
+```cs
 // Models/Reservation.cs (extrait)
 [NotMapped]
 public decimal MontantPaye => Paiements
@@ -510,7 +517,7 @@ L'authentification et les rôles reposent sur `UserManager<ApplicationUser>` et 
 1. *Protection déclarative par rôle :* `[Authorize(Roles = "Admin,Agent")]` sur les contrôleurs de gestion (`Clients`, `Partenaires`, `Paiements`), et `[Authorize(Roles = "Admin")]` sur les actions de suppression, de remboursement unitaire et de gestion des rôles (`/Account/Users`).
 2. *Liaison compte / fiche client et isolation :* lors de l'inscription sur `/Account/Register`, un compte `ApplicationUser` au rôle `Client` est créé et associé automatiquement à une fiche `Client` en base (ou relié à une fiche existante portant le même e-mail). Sur `/Reservations/Details`, `/Annuler`, `/ContratPdf` et `/FacturePdf`, la méthode `CanAccessReservationAsync` garantit qu'un client ne peut consulter que ses propres dossiers :
 
-```csharp
+```cs
 // Controllers/ReservationsController.cs (extrait)
 private async Task<bool> CanAccessReservationAsync(Reservation reservation)
 {
@@ -536,7 +543,7 @@ Avant d'enregistrer une réservation, le service exécute quatre vérifications 
 3. *Prévention des chevauchements :* recherche d'une réservation active (`Statut != Annulee`) du même client dont l'intervalle `[DateDepart, DateRetour]` intersecte celui de l'offre demandée (`A.Depart < B.Retour && B.Depart < A.Retour`).
 4. *Calcul serveur du total et décrémentation :* `MontantTotal = offre.PrixUnitaire * nombrePersonnes`, génération d'une référence unique `RES-YYYY-XXXX`, décrémentation de `PlacesDisponibles` et bascule automatique de l'offre en statut `Complete` si `PlacesDisponibles == 0`.
 
-```csharp
+```cs
 // Services/ReservationService.cs (extrait CreateReservationAsync)
 if (nombrePersonnes > offre.PlacesDisponibles)
     return new(false, $"Places insuffisantes : seulement {offre.PlacesDisponibles} place(s) disponible(s).");
@@ -565,7 +572,7 @@ if (offre.PlacesDisponibles == 0) offre.Statut = StatutOffre.Complete;
 - `ConfirmReservationAsync` impose la transition stricte `EnAttente → Confirmee`.
 - `CancelReservationAsync` bloque l'annulation si la réservation est déjà annulée ou si le départ a déjà eu lieu. Dans une transaction, elle passe le statut à `Annulee`, restitue `NombrePersonnes` sur `OffreVoyage`, ré-ouvre l'offre si elle était `Complete`, et passe tous les paiements `Valide` associés en statut `Rembourse` :
 
-```csharp
+```cs
 // Services/ReservationService.cs (extrait CancelReservationAsync)
 reservation.Statut = StatutReservation.Annulee;
 
@@ -587,7 +594,7 @@ foreach (var p in reservation.Paiements.Where(p => p.Statut == StatutPaiement.Va
 
 `RecordPaymentAsync` refuse tout paiement sur une réservation annulée, déjà soldée ou dont le montant dépasse `ResteAPayer`. Si le versement solde exactement la réservation (`resteAPayer - montant == 0`) et qu'elle était `EnAttente`, le statut bascule automatiquement vers `Confirmee` :
 
-```csharp
+```cs
 // Services/ReservationService.cs (extrait RecordPaymentAsync)
 if (montant > resteAPayer)
     return new(false, $"Le montant ({montant:N2} MAD) dépasse le reste à payer ({resteAPayer:N2} MAD).");
@@ -611,7 +618,7 @@ Chaque liste dispose d'un formulaire de filtrage en méthode `GET` combinant plu
 - *Clients (`ClientsController.Index`) :* recherche sur `Nom`, `Prenom`, `Email`, `CIN` et `Telephone` + contrôle d'unicité de l'e-mail à la création et à l'édition.
 - *Réservations et Paiements :* filtrage par référence, nom client, destination, statut et mode de paiement. Côté interface, `Reservations/Create` et `Reserver` affichent une *estimation dynamique en temps réel* du montant total, et `Paiements/Create` pré-remplit automatiquement le champ `Montant` avec le `ResteAPayer` du dossier sélectionné (avec bouton « Solder le reste »).
 
-```csharp
+```cs
 // Controllers/OffresController.cs (extrait du filtrage multicritères)
 var query = _context.OffresVoyages.Include(o => o.Partenaire).AsQueryable();
 
@@ -638,7 +645,7 @@ La génération des documents PDF repose sur *QuestPDF* (API déclarative C\# co
 - `GenerateContratPdf(Reservation)` : génère un contrat de voyage numéroté `CTR-RES-YYYY-XXXX` comportant l'en-tête officiel de l'agence (licence, ICE, adresse), deux encadrés récapitulatifs (identité complète du client avec CIN/passeport, détails du séjour et partenaire), le descriptif du voyage, le tableau tarifaire TTC, les conditions générales de vente/annulation et deux zones de signature.
 - `GenerateFacturePdf(Reservation)` : génère une facture numérotée `FAC-RES-YYYY-XXXX` avec badge coloré dynamique (`SOLDÉE` en vert, `PAIEMENT PARTIEL` ou `EN ATTENTE` en ambre, `ANNULÉE` en rouge), détail de la prestation, tableau complet de l'historique des règlements et bloc récapitulatif (`Total TTC`, `Total encaissé`, `Reste à payer`).
 
-```csharp
+```cs
 // Controllers/ReservationsController.cs (téléchargement sécurisé des PDF)
 [HttpGet]
 public async Task<IActionResult> FacturePdf(int id)
@@ -743,6 +750,47 @@ L'application a été compilée sans erreur (`0 Error(s)`) et validée par des t
   [Persistance des filtres & recherche multicritères], [Filtrage SQL correct et conservation de la valeur sélectionnée dans chaque liste déroulante], [*Réussi*],
   [Génération PDF (`/ContratPdf/1` & `/FacturePdf/1`)], [HTTP `200`, documents PDF valides (`60 Ko` et `56 Ko`) avec mise en page A4 complète], [*Réussi*],
 )
+
+== Aperçu des interfaces de l'application
+
+Les captures d'écran ci-dessous illustrent les principaux écrans de l'application en fonctionnement réel (connexion avec accès rapide démo, tableau de bord administrateur, catalogue filtrable, fiche dossier et vérification en direct d'une règle métier) :
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 10pt,
+  figure(
+    box(stroke: 0.7pt + luma(180), radius: 3pt, clip: true, image("screen_login.png", width: 100%)),
+    caption: [Page de connexion avec boutons d'accès rapide démo.],
+  ),
+  figure(
+    box(stroke: 0.7pt + luma(180), radius: 3pt, clip: true, image("screen_dashboard.png", width: 100%)),
+    caption: [Tableau de bord Admin : KPI et dernières réservations.],
+  ),
+)
+
+#v(0.4em)
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 10pt,
+  figure(
+    box(stroke: 0.7pt + luma(180), radius: 3pt, clip: true, image("screen_offres.png", width: 100%)),
+    caption: [Catalogue des offres de voyage et filtrage multicritères.],
+  ),
+  figure(
+    box(stroke: 0.7pt + luma(180), radius: 3pt, clip: true, image("screen_reservation_details.png", width: 100%)),
+    caption: [Détails d'un dossier : paiements et boutons PDF.],
+  ),
+)
+
+#v(0.4em)
+
+#align(center)[
+  #figure(
+    box(stroke: 0.7pt + luma(180), radius: 3pt, clip: true, image("screen_overlap_rule.png", width: 78%)),
+    caption: [Blocage automatique en cas de chevauchement de dates pour un même client.],
+  )
+]
 
 == Aperçu des documents PDF générés par l'application
 
