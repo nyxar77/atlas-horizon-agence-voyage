@@ -1,0 +1,24 @@
+@model AgenceVoyage.Models.Partenaire
+@{
+    ViewData["Title"] = "Supprimer partenaire";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-clean p-4 border-danger">
+            <h4 class="fw-bold text-danger mb-3"><i class="bi bi-exclamation-triangle me-2"></i>Confirmer la suppression</h4>
+            <p>Voulez-vous vraiment supprimer le partenaire <strong>@Model.Nom</strong> (@Model.Ville, @Model.Pays) ?</p>
+            @if (Model.Offres.Any())
+            {
+                <div class="alert alert-warning small">
+                    Ce partenaire est associé à @Model.Offres.Count offre(s) de voyage et ne pourra pas être supprimé tant que ces offres existent.
+                </div>
+            }
+            <form asp-action="Delete" method="post" class="d-flex gap-2 mt-3">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>

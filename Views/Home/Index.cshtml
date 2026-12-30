@@ -1,0 +1,196 @@
+﻿@model AgenceVoyage.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Accueil";
+    var isStaff = User.IsInRole("Admin") || User.IsInRole("Agent");
+}
+
+@if (isStaff)
+{
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+            <h2 class="fw-bold mb-1">Tableau de bord de l'agence</h2>
+            <p class="text-muted mb-0">Vue d'ensemble des activités, réservations et encaissements.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="Reservations" asp-action="Create" class="btn btn-brand">
+                <i class="bi bi-plus-circle me-1"></i>Nouvelle réservation
+            </a>
+            <a asp-controller="Offres" asp-action="Create" class="btn btn-accent">
+                <i class="bi bi-compass me-1"></i>Nouvelle offre
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="card kpi-card p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small">Chiffre d'affaires encaissé</div>
+                        <div class="fs-4 fw-bold text-success">@Model.ChiffreAffairesEncaisse.ToString("N0") MAD</div>
+                        <div class="small text-muted">Reste à encaisser : @Model.MontantEnAttente.ToString("N0") MAD</div>
+                    </div>
+                    <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-cash-stack"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card kpi-card p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small">Réservations actives</div>
+                        <div class="fs-4 fw-bold text-primary">@(Model.ReservationsConfirmees + Model.ReservationsEnAttente)</div>
+                        <div class="small text-muted">@Model.ReservationsConfirmees confirmée(s), @Model.ReservationsEnAttente en attente</div>
+                    </div>
+                    <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-calendar2-check"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card kpi-card p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small">Offres ouvertes</div>
+                        <div class="fs-4 fw-bold">@Model.OffresOuvertes</div>
+                        <div class="small text-muted">@Model.TotalPartenairesActifs partenaire(s) actif(s)</div>
+                    </div>
+                    <div class="kpi-icon bg-info-subtle text-info"><i class="bi bi-airplane"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card kpi-card p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small">Clients enregistrés</div>
+                        <div class="fs-4 fw-bold">@Model.TotalClients</div>
+                        <div class="small text-muted"><a asp-controller="Clients" asp-action="Index">Gérer les clients →</a></div>
+                    </div>
+                    <div class="kpi-icon bg-warning-subtle text-warning"><i class="bi bi-people"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-clean mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-semibold"><i class="bi bi-clock-history me-2"></i>Dernières réservations</h5>
+            <a asp-controller="Reservations" asp-action="Index" class="btn btn-sm btn-outline-secondary">Voir tout</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Client</th>
+                        <th>Offre</th>
+                        <th>Pers.</th>
+                        <th>Total</th>
+                        <th>Payé</th>
+                        <th>Statut</th>
+                        <th class="text-end">Documents</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.DernieresReservations)
+                    {
+                        var badgeClass = r.Statut switch
+                        {
+                            AgenceVoyage.Models.StatutReservation.Confirmee => "bg-success",
+                            AgenceVoyage.Models.StatutReservation.EnAttente => "bg-warning text-dark",
+                            _ => "bg-danger"
+                        };
+                        <tr>
+                            <td class="fw-semibold">
+                                <a asp-controller="Reservations" asp-action="Details" asp-route-id="@r.Id">@r.Reference</a>
+                            </td>
+                            <td>@r.Client?.NomComplet</td>
+                            <td>@r.OffreVoyage?.Destination</td>
+                            <td>@r.NombrePersonnes</td>
+                            <td>@r.MontantTotal.ToString("N2") MAD</td>
+                            <td>@r.MontantPaye.ToString("N2") MAD</td>
+                            <td><span class="badge @badgeClass">@r.Statut.GetDisplayName()</span></td>
+                            <td class="text-end">
+                                <a asp-controller="Reservations" asp-action="ContratPdf" asp-route-id="@r.Id" target="_blank" class="btn btn-sm btn-outline-primary" title="Contrat PDF">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </a>
+                                <a asp-controller="Reservations" asp-action="FacturePdf" asp-route-id="@r.Id" target="_blank" class="btn btn-sm btn-outline-success" title="Facture PDF">
+                                    <i class="bi bi-receipt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="hero-banner mb-4">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-6 fw-bold mb-2">Explorez le monde avec Atlas Horizon Voyages</h1>
+                <p class="lead mb-4 opacity-90">
+                    Découvrez nos séjours organisés, circuits au Maroc et destinations internationales avec réservation en ligne, suivi des paiements et contrats PDF instantanés.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Offres" asp-action="Index" class="btn btn-light btn-lg fw-semibold text-dark">
+                        <i class="bi bi-compass me-2"></i>Parcourir les offres
+                    </a>
+                    @if (!User.Identity!.IsAuthenticated)
+                    {
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg">
+                            Créer un compte client
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Reservations" asp-action="Index" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-calendar2-check me-2"></i>Mes réservations
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0"><i class="bi bi-stars me-2 text-warning"></i>Prochains départs disponibles</h4>
+    <a asp-controller="Offres" asp-action="Index" class="btn btn-sm btn-outline-primary">Toutes les offres →</a>
+</div>
+
+<div class="row g-4">
+    @foreach (var offre in Model.OffresVedettes)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="offer-card h-100 d-flex flex-column">
+                <div class="offer-header-strip">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <span class="badge bg-light text-dark">@offre.Pays</span>
+                        <span class="badge bg-warning text-dark">@offre.PlacesDisponibles / @offre.PlacesTotales places</span>
+                    </div>
+                    <h5 class="mt-2 mb-0 fw-bold">@offre.Titre</h5>
+                    <small class="opacity-75"><i class="bi bi-geo-alt me-1"></i>@offre.Destination</small>
+                </div>
+                <div class="p-3 d-flex flex-column flex-grow-1">
+                    <p class="text-muted small flex-grow-1">@offre.Description</p>
+                    <div class="small mb-3">
+                        <div><i class="bi bi-calendar-event me-1 text-primary"></i>Du <strong>@offre.DateDepart.ToString("dd/MM/yyyy")</strong> au <strong>@offre.DateRetour.ToString("dd/MM/yyyy")</strong> (@offre.DureeJours j)</div>
+                        <div><i class="bi bi-building me-1 text-secondary"></i>Partenaire : @offre.Partenaire?.Nom</div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                        <div>
+                            <span class="fs-5 fw-bold text-primary">@offre.PrixUnitaire.ToString("N0") MAD</span>
+                            <span class="text-muted small">/ pers.</span>
+                        </div>
+                        <a asp-controller="Offres" asp-action="Details" asp-route-id="@offre.Id" class="btn btn-sm btn-brand">
+                            Détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

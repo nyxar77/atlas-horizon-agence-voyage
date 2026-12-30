@@ -1,0 +1,69 @@
+@model AgenceVoyage.Models.ClientBookingViewModel
+@{
+    ViewData["Title"] = "Réserver un voyage";
+    var offre = Model.Offre!;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card card-clean overflow-hidden">
+            <div class="offer-header-strip p-4">
+                <span class="badge bg-light text-dark mb-1">@offre.Pays</span>
+                <h3 class="fw-bold mb-1">@offre.Titre</h3>
+                <div class="small opacity-90">
+                    @offre.Destination • Du @offre.DateDepart.ToString("dd/MM/yyyy") au @offre.DateRetour.ToString("dd/MM/yyyy")
+                </div>
+            </div>
+            <div class="p-4">
+                <div class="d-flex justify-content-between bg-light rounded p-3 mb-4">
+                    <div>
+                        <div class="small text-muted">Prix par personne</div>
+                        <div class="fs-5 fw-bold text-primary">@offre.PrixUnitaire.ToString("N2") MAD</div>
+                    </div>
+                    <div class="text-end">
+                        <div class="small text-muted">Places disponibles</div>
+                        <div class="fs-5 fw-bold">@offre.PlacesDisponibles</div>
+                    </div>
+                </div>
+
+                <form asp-action="Reserver" method="post">
+                    <input type="hidden" asp-for="OffreVoyageId" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="NombrePersonnes" class="form-label fw-semibold"></label>
+                        <input asp-for="NombrePersonnes" type="number" min="1" max="@offre.PlacesDisponibles" class="form-control" id="nbPersInput" />
+                        <span asp-validation-for="NombrePersonnes" class="text-danger small"></span>
+                    </div>
+
+                    <div class="alert alert-info py-2 small">
+                        Montant total estimé : <strong id="totalEstimate">@offre.PrixUnitaire.ToString("N2") MAD</strong>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Notes" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Notes" rows="3" class="form-control" placeholder="Demandes particulières..."></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-accent">Confirmer ma demande de réservation</button>
+                        <a asp-controller="Offres" asp-action="Details" asp-route-id="@offre.Id" class="btn btn-outline-secondary">Retour</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const unitPrice = @offre.PrixUnitaire.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        const input = document.getElementById('nbPersInput');
+        const out = document.getElementById('totalEstimate');
+        input.addEventListener('input', () => {
+            const n = Math.max(1, parseInt(input.value || '1', 10));
+            out.textContent = (n * unitPrice).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' MAD';
+        });
+    </script>
+}

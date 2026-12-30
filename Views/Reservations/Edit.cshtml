@@ -1,0 +1,37 @@
+@model AgenceVoyage.Models.Reservation
+@{
+    ViewData["Title"] = $"Modifier {Model.Reference}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card card-clean p-4">
+            <h3 class="fw-bold mb-1">Modifier la réservation @Model.Reference</h3>
+            <p class="text-muted small mb-4">
+                Client : <strong>@Model.Client?.NomComplet</strong> — Offre : <strong>@Model.OffreVoyage?.Titre</strong> (@Model.OffreVoyage?.PrixUnitaire.ToString("N2") MAD/pers.)
+            </p>
+
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                <div class="bg-light rounded p-3 mb-3 small">
+                    <div>Places restantes sur l'offre : <strong>@Model.OffreVoyage?.PlacesDisponibles</strong> (actuellement @Model.NombrePersonnes réservée(s) dans ce dossier)</div>
+                    <div>Déjà encaissé : <strong class="text-success">@Model.MontantPaye.ToString("N2") MAD</strong></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="nombrePersonnes" class="form-label fw-semibold">Nombre de personnes</label>
+                    <input type="number" id="nombrePersonnes" name="nombrePersonnes" value="@Model.NombrePersonnes" min="1" max="50" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="notes" class="form-label fw-semibold">Notes / Demandes particulières</label>
+                    <textarea id="notes" name="notes" rows="3" class="form-control">@Model.Notes</textarea>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-brand">Enregistrer les modifications</button>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

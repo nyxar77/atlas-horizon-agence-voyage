@@ -1,0 +1,97 @@
+@model IEnumerable<AgenceVoyage.Models.Partenaire>
+@{
+    ViewData["Title"] = "Partenaires";
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h2 class="fw-bold mb-1">Gestion des partenaires</h2>
+        <p class="text-muted mb-0">Hôtels, compagnies aériennes, transporteurs et prestataires d'excursions.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-brand">
+        <i class="bi bi-plus-circle me-1"></i>Nouveau partenaire
+    </a>
+</div>
+
+<form method="get" class="card card-clean p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Recherche</label>
+            <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Nom, ville, pays ou email..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Type</label>
+            <select name="type" class="form-select">
+                <option value="">Tous les types</option>
+                @foreach (AgenceVoyage.Models.TypePartenaire t in Enum.GetValues(typeof(AgenceVoyage.Models.TypePartenaire)))
+                {
+                    <option value="@((int)t)" selected="@(ViewBag.Type != null && (AgenceVoyage.Models.TypePartenaire)ViewBag.Type == t)">@t.GetDisplayName()</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Statut</label>
+            <select name="actif" class="form-select">
+                <option value="">Tous</option>
+                <option value="true" selected="@(ViewBag.Actif?.ToString() == "True")">Actifs</option>
+                <option value="false" selected="@(ViewBag.Actif?.ToString() == "False")">Inactifs</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-brand flex-grow-1"><i class="bi bi-search me-1"></i>Filtrer</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Réinitialiser</a>
+        </div>
+    </div>
+</form>
+
+<div class="card card-clean">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Type</th>
+                    <th>Localisation</th>
+                    <th>Contact</th>
+                    <th>Offres liées</th>
+                    <th>Statut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@p.Nom</td>
+                        <td><span class="badge bg-info-subtle text-dark">@p.TypePartenaire.GetDisplayName()</span></td>
+                        <td>@p.Ville, @p.Pays</td>
+                        <td class="small">
+                            <div>@p.Email</div>
+                            <div class="text-muted">@p.Telephone</div>
+                        </td>
+                        <td><span class="badge bg-secondary">@p.Offres.Count</span></td>
+                        <td>
+                            @if (p.EstActif)
+                            {
+                                <span class="badge bg-success">Actif</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactif</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary" title="Détails"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary" title="Modifier"><i class="bi bi-pencil"></i></a>
+                            @if (isAdmin)
+                            {
+                                <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-outline-danger" title="Supprimer"><i class="bi bi-trash"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

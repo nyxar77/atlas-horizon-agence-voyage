@@ -1,0 +1,80 @@
+@model AgenceVoyage.Models.Paiement
+@{
+    ViewData["Title"] = "Enregistrer un paiement";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card card-clean p-4">
+            <h3 class="fw-bold mb-1">Enregistrer un paiement</h3>
+            <p class="text-muted small mb-4">
+                Le système vérifie que le montant ne dépasse pas le reste à payer et confirme automatiquement la réservation dès qu'elle est soldée.
+            </p>
+
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="ReservationId" class="form-label fw-semibold"></label>
+                    <select asp-for="ReservationId" id="resSelect" class="form-select" asp-items="ViewBag.ReservationId">
+                        <option value="">-- Choisir une réservation non soldée --</option>
+                    </select>
+                    <span asp-validation-for="ReservationId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label asp-for="Montant" class="form-label fw-semibold mb-1"></label>
+                        <button type="button" id="fillBalanceBtn" class="btn btn-link btn-sm p-0 d-none" onclick="fillFullBalance()">
+                            Solder le reste (<span id="balanceHint"></span> MAD)
+                        </button>
+                    </div>
+                    <input asp-for="Montant" id="montantInput" class="form-control" />
+                    <span asp-validation-for="Montant" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ModePaiement" class="form-label fw-semibold"></label>
+                    <select asp-for="ModePaiement" class="form-select" asp-items="Html.GetEnumSelectList<AgenceVoyage.Models.ModePaiement>()"></select>
+                    <span asp-validation-for="ModePaiement" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Remarque" class="form-label fw-semibold"></label>
+                    <input asp-for="Remarque" class="form-control" placeholder="N° de transaction, acompte, solde..." />
+                    <span asp-validation-for="Remarque" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-brand">Valider le paiement</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const resteMap = @Html.Raw(ViewBag.ResteMapJson ?? "{}");
+        const resSelect = document.getElementById('resSelect');
+        const montantInput = document.getElementById('montantInput');
+        const fillBtn = document.getElementById('fillBalanceBtn');
+        const balanceHint = document.getElementById('balanceHint');
+
+        function syncBalance(autoFill) {
+            const val = resteMap[resSelect.value];
+            if (val === undefined) { fillBtn.classList.add('d-none'); return; }
+            balanceHint.textContent = Number(val).toLocaleString('fr-FR', { minimumFractionDigits: 2 });
+            fillBtn.classList.remove('d-none');
+            if (autoFill) montantInput.value = val;
+        }
+        function fillFullBalance() {
+            const val = resteMap[resSelect.value];
+            if (val !== undefined) montantInput.value = val;
+        }
+        resSelect.addEventListener('change', () => syncBalance(true));
+        syncBalance(false);
+    </script>
+}

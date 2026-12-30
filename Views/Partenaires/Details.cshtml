@@ -1,0 +1,57 @@
+@model AgenceVoyage.Models.Partenaire
+@{
+    ViewData["Title"] = Model.Nom;
+}
+
+<div class="card card-clean p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h2 class="fw-bold mb-1">@Model.Nom</h2>
+            <span class="badge bg-info-subtle text-dark me-2">@Model.TypePartenaire.GetDisplayName()</span>
+            <span class="badge @(Model.EstActif ? "bg-success" : "bg-secondary")">@(Model.EstActif ? "Actif" : "Inactif")</span>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm">Modifier</a>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+        </div>
+    </div>
+    <hr />
+    <div class="row g-3">
+        <div class="col-md-4"><strong>Email :</strong> @Model.Email</div>
+        <div class="col-md-4"><strong>Téléphone :</strong> @Model.Telephone</div>
+        <div class="col-md-4"><strong>Localisation :</strong> @Model.Ville, @Model.Pays</div>
+    </div>
+</div>
+
+<div class="card card-clean">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 fw-semibold">Offres de voyage associées (@Model.Offres.Count)</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Offre</th>
+                    <th>Destination</th>
+                    <th>Dates</th>
+                    <th>Prix</th>
+                    <th>Places</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model.Offres)
+                {
+                    <tr>
+                        <td><a asp-controller="Offres" asp-action="Details" asp-route-id="@o.Id" class="fw-semibold">@o.Titre</a></td>
+                        <td>@o.Destination</td>
+                        <td>@o.DateDepart.ToString("dd/MM/yyyy") - @o.DateRetour.ToString("dd/MM/yyyy")</td>
+                        <td>@o.PrixUnitaire.ToString("N2") MAD</td>
+                        <td>@o.PlacesDisponibles / @o.PlacesTotales</td>
+                        <td><span class="badge bg-primary">@o.Statut.GetDisplayName()</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

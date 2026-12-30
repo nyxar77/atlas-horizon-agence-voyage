@@ -1,0 +1,49 @@
+@model List<AgenceVoyage.Models.UserRoleViewModel>
+@{
+    ViewData["Title"] = "Gestion des utilisateurs";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Gestion des utilisateurs et rôles</h2>
+        <p class="text-muted mb-0">Attribuer les rôles Identity (Admin, Agent, Client).</p>
+    </div>
+</div>
+
+<div class="card card-clean">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Nom complet</th>
+                    <th>Email</th>
+                    <th>Rôle actuel</th>
+                    <th class="text-end">Modifier le rôle</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    var badge = u.RoleActuel == "Admin" ? "bg-danger" : (u.RoleActuel == "Agent" ? "bg-primary" : "bg-secondary");
+                    <tr>
+                        <td class="fw-semibold">@u.NomComplet</td>
+                        <td>@u.Email</td>
+                        <td><span class="badge @badge">@u.RoleActuel</span></td>
+                        <td class="text-end">
+                            <form asp-action="ChangeRole" method="post" class="d-inline-flex gap-2 align-items-center">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="userId" value="@u.UserId" />
+                                <select name="newRole" class="form-select form-select-sm" style="width: 130px;">
+                                    <option value="Admin" selected="@(u.RoleActuel == "Admin")">Admin</option>
+                                    <option value="Agent" selected="@(u.RoleActuel == "Agent")">Agent</option>
+                                    <option value="Client" selected="@(u.RoleActuel == "Client")">Client</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Appliquer</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

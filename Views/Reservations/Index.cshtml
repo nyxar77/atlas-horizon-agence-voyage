@@ -1,0 +1,106 @@
+@model IEnumerable<AgenceVoyage.Models.Reservation>
+@{
+    var isStaff = (bool)(ViewBag.IsStaff ?? false);
+    ViewData["Title"] = isStaff ? "Réservations" : "Mes réservations";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h2 class="fw-bold mb-1">@(isStaff ? "Gestion des réservations" : "Mes réservations")</h2>
+        <p class="text-muted mb-0">Suivi des dossiers, statuts, paiements et téléchargement des contrats &amp; factures PDF.</p>
+    </div>
+    @if (isStaff)
+    {
+        <a asp-action="Create" class="btn btn-brand">
+            <i class="bi bi-plus-circle me-1"></i>Nouvelle réservation
+        </a>
+    }
+    else
+    {
+        <a asp-controller="Offres" asp-action="Index" class="btn btn-accent">
+            <i class="bi bi-compass me-1"></i>Réserver un voyage
+        </a>
+    }
+</div>
+
+<form method="get" class="card card-clean p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-6">
+            <label class="form-label small fw-semibold">Recherche</label>
+            <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Référence, client, destination..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Statut</label>
+            <select name="statut" class="form-select">
+                <option value="">Tous les statuts</option>
+                @foreach (AgenceVoyage.Models.StatutReservation s in Enum.GetValues(typeof(AgenceVoyage.Models.StatutReservation)))
+                {
+                    <option value="@((int)s)" selected="@(ViewBag.Statut != null && (AgenceVoyage.Models.StatutReservation)ViewBag.Statut == s)">@s.GetDisplayName()</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-brand flex-grow-1"><i class="bi bi-search me-1"></i>Filtrer</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+<div class="card card-clean">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Référence</th>
+                    @if (isStaff)
+                    {
+                        <th>Client</th>
+                    }
+                    <th>Offre &amp; Dates</th>
+                    <th>Pers.</th>
+                    <th>Total</th>
+                    <th>Payé / Reste</th>
+                    <th>Statut</th>
+                    <th class="text-end">Actions &amp; PDF</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    var badge = r.Statut switch
+                    {
+                        AgenceVoyage.Models.StatutReservation.Confirmee => "bg-success",
+                        AgenceVoyage.Models.StatutReservation.EnAttente => "bg-warning text-dark",
+                        _ => "bg-danger"
+                    };
+                    <tr>
+                        <td class="fw-semibold">
+                            <a asp-action="Details" asp-route-id="@r.Id">@r.Reference</a>
+                            <div class="small text-muted">@r.DateReservation.ToString("dd/MM/yyyy")</div>
+                        </td>
+                        @if (isStaff)
+                        {
+                            <td>@r.Client?.NomComplet</td>
+                        }
+                        <td>
+                            <div class="fw-semibold">@r.OffreVoyage?.Titre</div>
+                            <div class="small text-muted">@r.OffreVoyage?.DateDepart.ToString("dd/MM/yyyy") → @r.OffreVoyage?.DateRetour.ToString("dd/MM/yyyy")</div>
+                        </td>
+                        <td>@r.NombrePersonnes</td>
+                        <td class="fw-semibold">@r.MontantTotal.ToString("N2") MAD</td>
+                        <td class="small">
+                            <div class="text-success">Payé : @r.MontantPaye.ToString("N2") MAD</div>
+                            <div class="text-muted">Reste : @r.ResteAPayer.ToString("N2") MAD</div>
+                        </td>
+                        <td><span class="badge @badge">@r.Statut.GetDisplayName()</span></td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-sm btn-outline-secondary" title="Détails"><i class="bi bi-eye"></i></a>
+                            <a asp-action="ContratPdf" asp-route-id="@r.Id" target="_blank" class="btn btn-sm btn-outline-primary" title="Contrat PDF"><i class="bi bi-file-earmark-text"></i></a>
+                            <a asp-action="FacturePdf" asp-route-id="@r.Id" target="_blank" class="btn btn-sm btn-outline-success" title="Facture PDF"><i class="bi bi-receipt"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

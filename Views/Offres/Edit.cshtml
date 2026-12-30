@@ -1,0 +1,79 @@
+@model AgenceVoyage.Models.OffreVoyage
+@{
+    ViewData["Title"] = "Modifier offre";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card card-clean p-4">
+            <h3 class="fw-bold mb-3">Modifier l'offre de voyage</h3>
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="Titre" class="form-label fw-semibold"></label>
+                        <input asp-for="Titre" class="form-control" />
+                        <span asp-validation-for="Titre" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Destination" class="form-label fw-semibold"></label>
+                        <input asp-for="Destination" class="form-control" />
+                        <span asp-validation-for="Destination" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Pays" class="form-label fw-semibold"></label>
+                        <input asp-for="Pays" class="form-control" />
+                        <span asp-validation-for="Pays" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="DateDepart" class="form-label fw-semibold"></label>
+                        <input asp-for="DateDepart" type="date" class="form-control" />
+                        <span asp-validation-for="DateDepart" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="DateRetour" class="form-label fw-semibold"></label>
+                        <input asp-for="DateRetour" type="date" class="form-control" />
+                        <span asp-validation-for="DateRetour" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="PrixUnitaire" class="form-label fw-semibold"></label>
+                        <input asp-for="PrixUnitaire" class="form-control" />
+                        <span asp-validation-for="PrixUnitaire" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="PlacesTotales" class="form-label fw-semibold"></label>
+                        <input asp-for="PlacesTotales" class="form-control" />
+                        <span asp-validation-for="PlacesTotales" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="PlacesDisponibles" class="form-label fw-semibold"></label>
+                        <input asp-for="PlacesDisponibles" class="form-control" />
+                        <span asp-validation-for="PlacesDisponibles" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="Statut" class="form-label fw-semibold"></label>
+                        <select asp-for="Statut" class="form-select" asp-items="Html.GetEnumSelectList<AgenceVoyage.Models.StatutOffre>()"></select>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="PartenaireId" class="form-label fw-semibold"></label>
+                        <select asp-for="PartenaireId" class="form-select" asp-items="ViewBag.PartenaireId"></select>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-brand">Enregistrer</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

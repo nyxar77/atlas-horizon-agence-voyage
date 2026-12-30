@@ -1,0 +1,24 @@
+@model AgenceVoyage.Models.OffreVoyage
+@{
+    ViewData["Title"] = "Supprimer l'offre";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-clean p-4 border-danger">
+            <h4 class="fw-bold text-danger mb-3"><i class="bi bi-exclamation-triangle me-2"></i>Supprimer cette offre ?</h4>
+            <p>Confirmez-vous la suppression de l'offre <strong>@Model.Titre</strong> (@Model.Destination) ?</p>
+            @if (Model.Reservations.Any())
+            {
+                <div class="alert alert-warning small">
+                    Cette offre possède @Model.Reservations.Count réservation(s) liée(s) et ne peut pas être supprimée.
+                </div>
+            }
+            <form asp-action="Delete" method="post" class="d-flex gap-2 mt-3">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>

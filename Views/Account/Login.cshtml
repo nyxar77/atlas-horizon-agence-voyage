@@ -1,0 +1,94 @@
+@model AgenceVoyage.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="row justify-content-center py-3">
+    <div class="col-md-6 col-lg-5">
+        <div class="card card-clean p-4">
+            <div class="text-center mb-4">
+                <i class="bi bi-airplane-engines-fill fs-1 text-primary"></i>
+                <h3 class="fw-bold mt-2">Connexion</h3>
+                <p class="text-muted small">Accédez à votre espace Atlas Horizon Voyages</p>
+            </div>
+
+            <form asp-action="Login" method="post">
+                <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Email" class="form-control" id="loginEmail" placeholder="exemple@agence.ma" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label fw-semibold"></label>
+                    <input asp-for="Password" class="form-control" id="loginPassword" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="btn btn-brand w-100 py-2 fw-semibold">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Se connecter
+                </button>
+            </form>
+
+            <div class="text-center mt-3 small">
+                Pas encore de compte ? <a asp-action="Register" class="fw-semibold">Créer un compte client</a>
+            </div>
+
+            <hr class="my-4" />
+            <div class="bg-light border rounded p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold small text-secondary">
+                        <i class="bi bi-lightning-charge-fill text-warning me-1"></i>Accès rapide démo (pré-remplir)
+                    </span>
+                    <span id="demoFilledBadge" class="badge bg-success-subtle text-success d-none">Prêt !</span>
+                </div>
+                <div class="d-grid gap-2 d-sm-flex">
+                    <button type="button" class="btn btn-outline-danger btn-sm flex-fill fw-semibold"
+                            onclick="fillDemo('admin@agence.ma', 'Admin@123', 'Admin')">
+                        <i class="bi bi-shield-lock me-1"></i>Admin
+                    </button>
+                    <button type="button" class="btn btn-outline-primary btn-sm flex-fill fw-semibold"
+                            onclick="fillDemo('agent@agence.ma', 'Agent@123', 'Agent')">
+                        <i class="bi bi-briefcase me-1"></i>Agent
+                    </button>
+                    <button type="button" class="btn btn-outline-success btn-sm flex-fill fw-semibold"
+                            onclick="fillDemo('client@agence.ma', 'Client@123', 'Client')">
+                        <i class="bi bi-person me-1"></i>Client
+                    </button>
+                </div>
+                <div class="text-muted mt-2" style="font-size: 0.78rem;">
+                    Cliquez sur un rôle pour remplir automatiquement les champs, puis cliquez sur <strong>Se connecter</strong>.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function fillDemo(email, password, roleLabel) {
+            const emailInput = document.getElementById('loginEmail');
+            const passInput = document.getElementById('loginPassword');
+            const badge = document.getElementById('demoFilledBadge');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+
+            emailInput.value = email;
+            passInput.value = password;
+            emailInput.dispatchEvent(new Event('input', { bubbles: true }));
+            passInput.dispatchEvent(new Event('input', { bubbles: true }));
+
+            badge.textContent = roleLabel + ' rempli';
+            badge.classList.remove('d-none');
+            submitBtn.focus();
+        }
+    </script>
+}

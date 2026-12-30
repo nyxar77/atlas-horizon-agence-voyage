@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.db-shm
+*.db-wal
+AgenceVoyage.db
+appsettings.Development.json.bak
+*.log

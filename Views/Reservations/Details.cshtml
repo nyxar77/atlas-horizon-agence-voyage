@@ -1,0 +1,152 @@
+@model AgenceVoyage.Models.Reservation
+@{
+    ViewData["Title"] = $"Réservation {Model.Reference}";
+    var isStaff = User.IsInRole("Admin") || User.IsInRole("Agent");
+    var badge = Model.Statut switch
+    {
+        AgenceVoyage.Models.StatutReservation.Confirmee => "bg-success",
+        AgenceVoyage.Models.StatutReservation.EnAttente => "bg-warning text-dark",
+        _ => "bg-danger"
+    };
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <div class="d-flex align-items-center gap-2">
+            <h2 class="fw-bold mb-0">Dossier @Model.Reference</h2>
+            <span class="badge @badge fs-6">@Model.Statut.GetDisplayName()</span>
+        </div>
+        <p class="text-muted mb-0">Créée le @Model.DateReservation.ToString("dd/MM/yyyy à HH:mm")</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-action="ContratPdf" asp-route-id="@Model.Id" target="_blank" class="btn btn-outline-primary">
+            <i class="bi bi-file-earmark-pdf me-1"></i>Contrat PDF
+        </a>
+        <a asp-action="FacturePdf" asp-route-id="@Model.Id" target="_blank" class="btn btn-outline-success">
+            <i class="bi bi-receipt me-1"></i>Facture PDF
+        </a>
+        @if (isStaff && Model.Statut != AgenceVoyage.Models.StatutReservation.Annulee)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">
+                <i class="bi bi-pencil me-1"></i>Modifier
+            </a>
+        }
+        @if (isStaff && Model.Statut == AgenceVoyage.Models.StatutReservation.EnAttente)
+        {
+            <form asp-action="Confirmer" asp-route-id="@Model.Id" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-lg me-1"></i>Confirmer
+                </button>
+            </form>
+        }
+        @if (Model.Statut != AgenceVoyage.Models.StatutReservation.Annulee && Model.OffreVoyage?.DateDepart.Date > DateTime.Today)
+        {
+            <form asp-action="Annuler" asp-route-id="@Model.Id" method="post" class="d-inline"
+                  onsubmit="return confirm('Confirmez-vous l\'annulation de cette réservation ? Les places seront restituées et les paiements marqués remboursés.');">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-danger">
+                    <i class="bi bi-x-circle me-1"></i>Annuler
+                </button>
+            </form>
+        }
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card card-clean p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-person me-2 text-primary"></i>Client</h5>
+            <div><strong>Nom complet :</strong> @Model.Client?.NomComplet</div>
+            <div><strong>CIN :</strong> @Model.Client?.CIN</div>
+            <div><strong>Passeport :</strong> @(Model.Client?.NumeroPasseport ?? "—")</div>
+            <div><strong>Email :</strong> @Model.Client?.Email</div>
+            <div><strong>Téléphone :</strong> @Model.Client?.Telephone</div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card card-clean p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-compass me-2 text-primary"></i>Voyage réservé</h5>
+            <div class="fw-semibold fs-5">@Model.OffreVoyage?.Titre</div>
+            <div><strong>Destination :</strong> @Model.OffreVoyage?.Destination, @Model.OffreVoyage?.Pays</div>
+            <div><strong>Dates :</strong> Du @Model.OffreVoyage?.DateDepart.ToString("dd/MM/yyyy") au @Model.OffreVoyage?.DateRetour.ToString("dd/MM/yyyy")</div>
+            <div><strong>Partenaire :</strong> @Model.OffreVoyage?.Partenaire?.Nom</div>
+            <div><strong>Voyageurs :</strong> @Model.NombrePersonnes personne(s) × @Model.OffreVoyage?.PrixUnitaire.ToString("N2") MAD</div>
+            @if (!string.IsNullOrWhiteSpace(Model.Notes))
+            {
+                <div class="mt-2 small text-muted"><em>Notes : @Model.Notes</em></div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card kpi-card p-3">
+            <div class="small text-muted">Montant total</div>
+            <div class="fs-4 fw-bold">@Model.MontantTotal.ToString("N2") MAD</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card kpi-card p-3">
+            <div class="small text-muted">Total payé (validé)</div>
+            <div class="fs-4 fw-bold text-success">@Model.MontantPaye.ToString("N2") MAD</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card kpi-card p-3">
+            <div class="small text-muted">Reste à payer</div>
+            <div class="fs-4 fw-bold @(Model.ResteAPayer > 0 ? "text-warning" : "text-success")">@Model.ResteAPayer.ToString("N2") MAD</div>
+        </div>
+    </div>
+</div>
+
+<div class="card card-clean">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-semibold"><i class="bi bi-credit-card me-2"></i>Paiements associés (@Model.Paiements.Count)</h5>
+        @if (isStaff && Model.Statut != AgenceVoyage.Models.StatutReservation.Annulee && Model.ResteAPayer > 0)
+        {
+            <a asp-controller="Paiements" asp-action="Create" asp-route-reservationId="@Model.Id" class="btn btn-sm btn-accent">
+                <i class="bi bi-plus-circle me-1"></i>Enregistrer un paiement
+            </a>
+        }
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Référence</th>
+                    <th>Date</th>
+                    <th>Mode</th>
+                    <th>Remarque</th>
+                    <th>Statut</th>
+                    <th class="text-end">Montant</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Paiements.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-3">Aucun paiement enregistré pour cette réservation.</td></tr>
+                }
+                else
+                {
+                    @foreach (var p in Model.Paiements.OrderByDescending(x => x.DatePaiement))
+                    {
+                        <tr>
+                            <td class="fw-semibold">@p.Reference</td>
+                            <td>@p.DatePaiement.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@p.ModePaiement.GetDisplayName()</td>
+                            <td class="small text-muted">@(p.Remarque ?? "—")</td>
+                            <td>
+                                <span class="badge @(p.Statut == AgenceVoyage.Models.StatutPaiement.Valide ? "bg-success" : "bg-secondary")">
+                                    @p.Statut.GetDisplayName()
+                                </span>
+                            </td>
+                            <td class="text-end fw-semibold">@p.Montant.ToString("N2") MAD</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
