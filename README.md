@@ -2,11 +2,11 @@
 
 Projet académique **.NET 10 (ASP.NET Core MVC + Entity Framework Core + Identity + SQLite + QuestPDF)** réalisé à l'**EMSI (4IIR — Groupe G18)**.
 
-## Équipe
-- **Abderrahmane Drissi** *(Chef de projet — Architecture MVC/EF Core, règles métier, génération PDF, intégration)*
-- **Zakaria Mastari** *(Authentification & Autorisation Identity, gestion des rôles et tableau de bord)*
-- **Anas Hadi** *(Gestion des partenaires, catalogue des offres de voyage, recherche et filtrage)*
-- **Ilyass Manlaykhaf** *(Gestion des clients, interface de suivi des réservations et paiements)*
+## Équipe (4IIR — Groupe G18)
+- **Abderrahmane Drissi** — Modèle de données EF Core, migrations SQLite, génération PDF (`PdfService`) et documentation technique
+- **Zakaria Mastari** — Authentification & autorisation ASP.NET Core Identity, gestion des rôles (`AccountController`) et tableau de bord
+- **Anas Hadi** — Gestion des partenaires et catalogue des offres de voyage (`PartenairesController`, `OffresController`), recherche et filtrage
+- **Ilyass Manlaykhaf** — Gestion des clients, moteur de réservations et suivi des paiements (`ClientsController`, `ReservationsController`, `PaiementsController`)
 
 ## Fonctionnalités principales
 - **Authentification & Rôles (ASP.NET Core Identity)** : `Admin`, `Agent`, `Client` (avec boutons d'accès rapide démo sur la page de connexion).

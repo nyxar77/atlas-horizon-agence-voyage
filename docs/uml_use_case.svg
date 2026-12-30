@@ -1,108 +1,171 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 680" width="1040" height="680" font-family="DejaVu Sans, Arial, sans-serif">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#006e3a"/>
+    <marker id="incArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#006e3a" stroke-width="1.6"/>
     </marker>
-    <marker id="inherit" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
-      <path d="M 0 1 L 10 6 L 0 11 z" fill="#ffffff" stroke="#006e3a" stroke-width="1.5"/>
+    <marker id="genArrow" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1 1 L 12 7 L 1 13 Z" fill="#ffffff" stroke="#006e3a" stroke-width="1.8"/>
     </marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="920" height="520" fill="#ffffff" rx="8"/>
+  <rect width="1040" height="680" fill="#ffffff"/>
 
   <!-- System Boundary -->
-  <rect x="205" y="20" width="510" height="480" rx="10" fill="#f5fbf7" stroke="#006e3a" stroke-width="2"/>
-  <text x="460" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#006e3a">Système Atlas Horizon Voyages (ASP.NET Core MVC)</text>
+  <rect x="200" y="18" width="640" height="644" rx="12" fill="#f9fcfb" stroke="#006e3a" stroke-width="2.2"/>
+  <rect x="200" y="18" width="640" height="36" rx="12" fill="#006e3a"/>
+  <rect x="200" y="40" width="640" height="14" fill="#006e3a"/>
+  <text x="520" y="41" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Système : Atlas Horizon Voyages (ASP.NET Core MVC)</text>
 
-  <!-- Actor: Client (Left Top) -->
-  <g transform="translate(80, 125)">
-    <circle cx="0" cy="-35" r="14" fill="#eef7f2" stroke="#006e3a" stroke-width="2"/>
-    <line x1="0" y1="-21" x2="0" y2="12" stroke="#006e3a" stroke-width="2"/>
-    <line x1="-18" y1="-8" x2="18" y2="-8" stroke="#006e3a" stroke-width="2"/>
+  <!-- Subtle functional zone bands inside system -->
+  <rect x="220" y="68" width="600" height="132" rx="8" fill="#eef7f2" stroke="#cde5d6" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="234" y="86" font-size="10.5" font-weight="bold" fill="#006e3a">Accès public &amp; Authentification</text>
+
+  <rect x="220" y="212" width="600" height="146" rx="8" fill="#f2f8fb" stroke="#c8dfe8" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="234" y="230" font-size="10.5" font-weight="bold" fill="#0f4c5c">Portail Client &amp; Documents</text>
+
+  <rect x="220" y="370" width="600" height="175" rx="8" fill="#f5fbf7" stroke="#cde5d6" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="234" y="388" font-size="10.5" font-weight="bold" fill="#006e3a">Gestion opérationnelle (Back-office Agence)</text>
+
+  <rect x="220" y="556" width="600" height="92" rx="8" fill="#fef9ec" stroke="#ead8a6" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="234" y="574" font-size="10.5" font-weight="bold" fill="#92400e">Administration système</text>
+
+  <!-- ==================== ACTORS ==================== -->
+  <!-- Visiteur (Top Left) -->
+  <g transform="translate(86, 130)">
+    <circle cx="0" cy="-34" r="14" fill="#eef7f2" stroke="#006e3a" stroke-width="2"/>
+    <line x1="0" y1="-20" x2="0" y2="12" stroke="#006e3a" stroke-width="2"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#006e3a" stroke-width="2"/>
     <line x1="0" y1="12" x2="-15" y2="34" stroke="#006e3a" stroke-width="2"/>
     <line x1="0" y1="12" x2="15" y2="34" stroke="#006e3a" stroke-width="2"/>
+    <text x="0" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2933">Visiteur</text>
+    <text x="0" y="69" text-anchor="middle" font-size="10" fill="#52606d">(Non connecté)</text>
+  </g>
+
+  <!-- Client (Middle Left) -->
+  <g transform="translate(86, 330)">
+    <circle cx="0" cy="-34" r="14" fill="#e6f4f7" stroke="#0f4c5c" stroke-width="2"/>
+    <line x1="0" y1="-20" x2="0" y2="12" stroke="#0f4c5c" stroke-width="2"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#0f4c5c" stroke-width="2"/>
+    <line x1="0" y1="12" x2="-15" y2="34" stroke="#0f4c5c" stroke-width="2"/>
+    <line x1="0" y1="12" x2="15" y2="34" stroke="#0f4c5c" stroke-width="2"/>
     <text x="0" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2933">Client</text>
     <text x="0" y="69" text-anchor="middle" font-size="10" fill="#52606d">(Voyageur)</text>
   </g>
+  <!-- Generalization: Client -> Visiteur -->
+  <line x1="86" y1="278" x2="86" y2="210" stroke="#006e3a" stroke-width="1.8" marker-end="url(#genArrow)"/>
 
-  <!-- Actor: Agent (Right Top) -->
-  <g transform="translate(835, 195)">
-    <circle cx="0" cy="-35" r="14" fill="#eef7f2" stroke="#006e3a" stroke-width="2"/>
-    <line x1="0" y1="-21" x2="0" y2="12" stroke="#006e3a" stroke-width="2"/>
-    <line x1="-18" y1="-8" x2="18" y2="-8" stroke="#006e3a" stroke-width="2"/>
+  <!-- Agent (Middle Right) -->
+  <g transform="translate(952, 400)">
+    <circle cx="0" cy="-34" r="14" fill="#eef7f2" stroke="#006e3a" stroke-width="2"/>
+    <line x1="0" y1="-20" x2="0" y2="12" stroke="#006e3a" stroke-width="2"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#006e3a" stroke-width="2"/>
     <line x1="0" y1="12" x2="-15" y2="34" stroke="#006e3a" stroke-width="2"/>
     <line x1="0" y1="12" x2="15" y2="34" stroke="#006e3a" stroke-width="2"/>
     <text x="0" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2933">Agent</text>
     <text x="0" y="69" text-anchor="middle" font-size="10" fill="#52606d">(Conseiller)</text>
   </g>
 
-  <!-- Actor: Admin (Right Bottom) -->
-  <g transform="translate(835, 400)">
-    <circle cx="0" cy="-35" r="14" fill="#eef7f2" stroke="#006e3a" stroke-width="2"/>
-    <line x1="0" y1="-21" x2="0" y2="12" stroke="#006e3a" stroke-width="2"/>
-    <line x1="-18" y1="-8" x2="18" y2="-8" stroke="#006e3a" stroke-width="2"/>
-    <line x1="0" y1="12" x2="-15" y2="34" stroke="#006e3a" stroke-width="2"/>
-    <line x1="0" y1="12" x2="15" y2="34" stroke="#006e3a" stroke-width="2"/>
+  <!-- Admin (Bottom Right) -->
+  <g transform="translate(952, 585)">
+    <circle cx="0" cy="-34" r="14" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+    <line x1="0" y1="-20" x2="0" y2="12" stroke="#92400e" stroke-width="2"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#92400e" stroke-width="2"/>
+    <line x1="0" y1="12" x2="-15" y2="34" stroke="#92400e" stroke-width="2"/>
+    <line x1="0" y1="12" x2="15" y2="34" stroke="#92400e" stroke-width="2"/>
     <text x="0" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2933">Admin</text>
     <text x="0" y="69" text-anchor="middle" font-size="10" fill="#52606d">(Directeur)</text>
   </g>
+  <!-- Generalization: Admin -> Agent -->
+  <line x1="952" y1="534" x2="952" y2="478" stroke="#006e3a" stroke-width="1.8" marker-end="url(#genArrow)"/>
 
-  <!-- Inheritance Admin -> Agent -->
-  <line x1="835" y1="348" x2="835" y2="275" stroke="#006e3a" stroke-width="1.8" marker-end="url(#inherit)"/>
-
-  <!-- Use Cases -->
-  <!-- Shared / Client UCs -->
+  <!-- ==================== USE CASES ==================== -->
+  <!-- Zone 1: Public & Auth -->
   <g fill="#ffffff" stroke="#008f4c" stroke-width="1.6">
-    <ellipse cx="360" cy="86" rx="125" ry="22"/>
-    <ellipse cx="360" cy="144" rx="125" ry="22"/>
-    <ellipse cx="360" cy="202" rx="125" ry="22"/>
-    <ellipse cx="360" cy="260" rx="125" ry="22"/>
-    <!-- Staff / Agent UCs -->
-    <ellipse cx="565" cy="144" rx="128" ry="22"/>
-    <ellipse cx="565" cy="202" rx="128" ry="22"/>
-    <ellipse cx="565" cy="260" rx="128" ry="22"/>
-    <ellipse cx="565" cy="318" rx="128" ry="22"/>
-    <ellipse cx="565" cy="376" rx="128" ry="22"/>
-    <!-- Admin UCs -->
-    <ellipse cx="460" cy="452" rx="165" ry="24" fill="#eef7f2" stroke="#006e3a" stroke-width="1.8"/>
+    <ellipse cx="375" cy="118" rx="132" ry="21"/>
+    <ellipse cx="375" cy="170" rx="132" ry="21"/>
+    <ellipse cx="670" cy="144" rx="122" ry="22"/>
+  </g>
+  <g font-size="11.5" fill="#1f2933" text-anchor="middle">
+    <text x="375" y="122">Consulter &amp; filtrer les offres</text>
+    <text x="375" y="174">S'inscrire (créer un compte)</text>
+    <text x="670" y="148" font-weight="bold" fill="#006e3a">S'authentifier (Identity)</text>
   </g>
 
+  <!-- Zone 2: Client & Documents -->
+  <g fill="#ffffff" stroke="#0f4c5c" stroke-width="1.6">
+    <ellipse cx="375" cy="264" rx="132" ry="21"/>
+    <ellipse cx="375" cy="322" rx="132" ry="21"/>
+    <ellipse cx="668" cy="292" rx="135" ry="23"/>
+  </g>
+  <g font-size="11.5" fill="#1f2933" text-anchor="middle">
+    <text x="375" y="268">Réserver un voyage</text>
+    <text x="375" y="326">Consulter / Annuler ses dossiers</text>
+    <text x="668" y="296">Générer Contrat &amp; Facture PDF</text>
+  </g>
+
+  <!-- Zone 3: Back-office Agent -->
+  <g fill="#ffffff" stroke="#006e3a" stroke-width="1.6">
+    <ellipse cx="375" cy="422" rx="132" ry="21"/>
+    <ellipse cx="375" cy="474" rx="132" ry="21"/>
+    <ellipse cx="375" cy="520" rx="132" ry="19"/>
+    <ellipse cx="672" cy="422" rx="128" ry="21"/>
+    <ellipse cx="672" cy="474" rx="128" ry="21"/>
+    <ellipse cx="672" cy="520" rx="128" ry="19"/>
+  </g>
   <g font-size="11" fill="#1f2933" text-anchor="middle">
-    <text x="360" y="90">Consulter &amp; filtrer les offres</text>
-    <text x="360" y="148">S'inscrire / S'authentifier</text>
-    <text x="360" y="206">Réserver &amp; annuler son voyage</text>
-    <text x="360" y="264">Télécharger Contrat &amp; Facture PDF</text>
-
-    <text x="565" y="148">Consulter le tableau de bord</text>
-    <text x="565" y="206">Gérer Clients &amp; Partenaires (CRUD)</text>
-    <text x="565" y="264">Gérer les Offres de voyage (CRUD)</text>
-    <text x="565" y="322">Gérer &amp; confirmer les Réservations</text>
-    <text x="565" y="380">Enregistrer les Paiements</text>
-
-    <text x="460" y="456" font-weight="bold" fill="#006e3a">Gérer les rôles, remboursements &amp; suppressions</text>
+    <text x="375" y="426">Gérer les Partenaires (CRUD)</text>
+    <text x="375" y="478">Gérer les Offres (CRUD)</text>
+    <text x="375" y="524">Gérer les Clients (CRUD)</text>
+    <text x="672" y="426">Consulter le tableau de bord KPI</text>
+    <text x="672" y="478">Gérer &amp; confirmer Réservations</text>
+    <text x="672" y="524">Enregistrer les Paiements</text>
   </g>
 
-  <!-- Associations Client -->
-  <g stroke="#3e4c59" stroke-width="1.3">
-    <line x1="102" y1="115" x2="235" y2="88"/>
-    <line x1="102" y1="125" x2="235" y2="144"/>
-    <line x1="102" y1="138" x2="235" y2="200"/>
-    <line x1="102" y1="150" x2="235" y2="256"/>
+  <!-- Zone 4: Admin -->
+  <g fill="#ffffff" stroke="#b45309" stroke-width="1.6">
+    <ellipse cx="385" cy="610" rx="142" ry="22"/>
+    <ellipse cx="678" cy="610" rx="126" ry="22"/>
+  </g>
+  <g font-size="11.2" fill="#1f2933" text-anchor="middle">
+    <text x="385" y="614">Gérer les utilisateurs &amp; rôles</text>
+    <text x="678" y="614">Rembourser &amp; Supprimer</text>
   </g>
 
-  <!-- Associations Agent -->
-  <g stroke="#3e4c59" stroke-width="1.3">
-    <line x1="812" y1="180" x2="693" y2="146"/>
-    <line x1="812" y1="192" x2="693" y2="202"/>
-    <line x1="812" y1="205" x2="693" y2="258"/>
-    <line x1="812" y1="218" x2="693" y2="316"/>
-    <line x1="812" y1="230" x2="693" y2="374"/>
-    <!-- Agent also downloads PDFs -->
-    <path d="M 455 305 L 408 280" fill="none" stroke="#008f4c" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <!-- ==================== ASSOCIATIONS ==================== -->
+  <!-- Visiteur -> Zone 1 -->
+  <g stroke="#3e4c59" stroke-width="1.4" fill="none">
+    <line x1="108" y1="120" x2="243" y2="118"/>
+    <line x1="108" y1="138" x2="243" y2="168"/>
   </g>
-  <text x="415" y="308" font-size="9.5" fill="#006e3a" font-style="italic">&lt;&lt;include&gt;&gt;</text>
 
-  <!-- Association Admin -->
-  <line x1="812" y1="408" x2="625" y2="450" stroke="#006e3a" stroke-width="1.5"/>
+  <!-- Client -> Zone 2 -->
+  <g stroke="#0f4c5c" stroke-width="1.4" fill="none">
+    <line x1="108" y1="316" x2="243" y2="266"/>
+    <line x1="108" y1="328" x2="243" y2="322"/>
+    <!-- Client -> Auth (clean dotted/solid) -->
+    <path d="M 507 264 L 548 160" stroke="#006e3a" stroke-dasharray="5,4" marker-end="url(#incArrow)"/>
+    <path d="M 507 322 L 533 298" stroke="#0f4c5c" stroke-dasharray="5,4" marker-end="url(#incArrow)"/>
+  </g>
+  <text x="536" y="208" font-size="9.5" fill="#006e3a" font-style="italic">&lt;&lt;include&gt;&gt;</text>
+  <text x="515" y="346" font-size="9.5" fill="#0f4c5c" font-style="italic">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- Agent -> Zone 3 & PDF & Auth -->
+  <g stroke="#006e3a" stroke-width="1.4" fill="none">
+    <path d="M 930 375 L 855 144 L 792 144"/>
+    <path d="M 930 382 L 855 292 L 803 292"/>
+    <line x1="930" y1="396" x2="800" y2="422"/>
+    <line x1="930" y1="406" x2="800" y2="474"/>
+    <line x1="930" y1="416" x2="800" y2="520"/>
+    <!-- Clean bus to left column CRUDs -->
+    <path d="M 800 422 M 544 422 L 507 422" stroke="#006e3a" stroke-dasharray="4,3"/>
+    <path d="M 872 406 L 872 544 L 525 544 L 525 422 L 507 422" stroke="#006e3a" stroke-width="1.2"/>
+    <line x1="525" y1="474" x2="507" y2="474" stroke="#006e3a" stroke-width="1.2"/>
+    <line x1="525" y1="520" x2="507" y2="520" stroke="#006e3a" stroke-width="1.2"/>
+  </g>
+
+  <!-- Admin -> Zone 4 -->
+  <g stroke="#92400e" stroke-width="1.5" fill="none">
+    <line x1="930" y1="590" x2="804" y2="610"/>
+    <path d="M 930 600 L 855 642 L 385 642 L 385 632"/>
+  </g>
 </svg>

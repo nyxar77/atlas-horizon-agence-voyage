@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 Z" fill="#006e3a"/>
+    </marker>
+  </defs>
+  <rect width="920" height="290" fill="#ffffff" rx="8"/>
+
+  <!-- Layer 1: Presentation -->
+  <g transform="translate(20, 35)">
+    <rect width="195" height="220" rx="8" fill="#eef7f2" stroke="#006e3a" stroke-width="1.8"/>
+    <rect width="195" height="36" rx="8" fill="#006e3a"/>
+    <text x="97" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">1. Présentation (Views)</text>
+    <text x="14" y="64" font-size="10.5" fill="#1f2933">• Vues Razor (.cshtml)</text>
+    <text x="14" y="88" font-size="10.5" fill="#1f2933">• Bootstrap 5 &amp; Icons</text>
+    <text x="14" y="112" font-size="10.5" fill="#1f2933">• Validation client JS</text>
+    <text x="14" y="136" font-size="10.5" fill="#1f2933">• Dashboard KPI</text>
+    <text x="14" y="160" font-size="10.5" fill="#1f2933">• Portail Client</text>
+    <text x="14" y="184" font-size="10.5" fill="#1f2933">• Boutons Démo Login</text>
+  </g>
+
+  <!-- Layer 2: Controllers & Security -->
+  <g transform="translate(250, 35)">
+    <rect width="195" height="220" rx="8" fill="#f2f8fb" stroke="#0f4c5c" stroke-width="1.8"/>
+    <rect width="195" height="36" rx="8" fill="#0f4c5c"/>
+    <text x="97" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">2. Contrôleurs MVC</text>
+    <text x="14" y="64" font-size="10.5" fill="#1f2933">• HomeController</text>
+    <text x="14" y="86" font-size="10.5" fill="#1f2933">• AccountController</text>
+    <text x="14" y="108" font-size="10.5" fill="#1f2933">• PartenairesController</text>
+    <text x="14" y="130" font-size="10.5" fill="#1f2933">• OffresController</text>
+    <text x="14" y="152" font-size="10.5" fill="#1f2933">• ClientsController</text>
+    <text x="14" y="174" font-size="10.5" fill="#1f2933">• ReservationsController</text>
+    <text x="14" y="196" font-size="10.5" fill="#1f2933">• PaiementsController</text>
+  </g>
+
+  <!-- Layer 3: Business Services -->
+  <g transform="translate(480, 35)">
+    <rect width="195" height="220" rx="8" fill="#eef7f2" stroke="#008f4c" stroke-width="1.8"/>
+    <rect width="195" height="36" rx="8" fill="#008f4c"/>
+    <text x="97" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">3. Services Métier</text>
+    <text x="14" y="66" font-size="11" font-weight="bold" fill="#006e3a">ReservationService</text>
+    <text x="14" y="86" font-size="10" fill="#1f2933">- Disponibilités places</text>
+    <text x="14" y="104" font-size="10" fill="#1f2933">- Anti-chevauchement</text>
+    <text x="14" y="122" font-size="10" fill="#1f2933">- Transitions &amp; annulation</text>
+    <text x="14" y="140" font-size="10" fill="#1f2933">- Totaux &amp; paiements</text>
+    <text x="14" y="170" font-size="11" font-weight="bold" fill="#0f4c5c">PdfService (QuestPDF)</text>
+    <text x="14" y="190" font-size="10" fill="#1f2933">- Contrat de Voyage PDF</text>
+    <text x="14" y="208" font-size="10" fill="#1f2933">- Facture détaillée PDF</text>
+  </g>
+
+  <!-- Layer 4: Persistence -->
+  <g transform="translate(710, 35)">
+    <rect width="190" height="220" rx="8" fill="#f8fafc" stroke="#334e68" stroke-width="1.8"/>
+    <rect width="190" height="36" rx="8" fill="#334e68"/>
+    <text x="95" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">4. Persistance (Data)</text>
+    <text x="14" y="66" font-size="10.5" fill="#1f2933">• ApplicationDbContext</text>
+    <text x="14" y="90" font-size="10.5" fill="#1f2933">• ASP.NET Core Identity</text>
+    <text x="14" y="114" font-size="10.5" fill="#1f2933">• EF Core 10.0.15</text>
+    <text x="14" y="138" font-size="10.5" fill="#1f2933">• Migrations &amp; DbSeeder</text>
+    <rect x="10" y="164" width="170" height="40" rx="6" fill="#eef7f2" stroke="#006e3a" stroke-width="1.5"/>
+    <text x="95" y="189" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#006e3a">SQLite (AgenceVoyage.db)</text>
+  </g>
+
+  <!-- Arrows -->
+  <line x1="215" y1="145" x2="248" y2="145" stroke="#006e3a" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <line x1="445" y1="145" x2="478" y2="145" stroke="#006e3a" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <line x1="675" y1="145" x2="708" y2="145" stroke="#006e3a" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+</svg>
