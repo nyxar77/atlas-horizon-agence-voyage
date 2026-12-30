@@ -9,3 +9,4 @@ obj/
 AgenceVoyage.db
 appsettings.Development.json.bak
 *.log
+.~lock.*
